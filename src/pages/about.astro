@@ -1,0 +1,156 @@
+---
+// Страница-визитка. Всё, что меняется, сидит в двух массивах ниже —
+// правь их, разметка останется прежней.
+import Layout from '../layouts/Layout.astro';
+
+const facts = [
+	{ label: 'Сейчас', value: 'Учу Astro и собираю этот сайт' },
+	{ label: 'Формат', value: 'Трёхдневный спринт: от каркаса до публикации' },
+	{ label: 'Код', value: 'github.com/DzmitryAn' },
+];
+
+const stack = [
+	{ name: 'Astro', note: 'осваиваю прямо сейчас — на нём сделан этот сайт' },
+	{ name: 'HTML и CSS', note: 'семантика, флексбоксы и гриды, адаптивная вёрстка' },
+	{ name: 'JavaScript / TypeScript', note: 'основы, работа с DOM, асинхронность' },
+	{ name: 'Kotlin', note: 'с него начинались первые учебные проекты' },
+];
+---
+
+<Layout
+	title="Обо мне — astro-sprint"
+	description="Коротко о том, кто я, что уже умею и чем занимаюсь сейчас."
+>
+	<p class="eyebrow">обо мне</p>
+	<h1>Привет, меня зовут Дмитрий</h1>
+
+	<p class="lead">
+		Фронтенд-разработка — то, куда я иду осознанно: сначала были учебные проекты на Kotlin,
+		потом курс по вебу, а сейчас — Astro и статические сайты, которые собираются за доли секунды.
+	</p>
+
+	<dl class="facts">
+		{facts.map((fact) => (
+			<div>
+				<dt>{fact.label}</dt>
+				<dd>{fact.value}</dd>
+			</div>
+		))}
+	</dl>
+
+	<section class="block">
+		<h2>Чем занимаюсь сейчас</h2>
+		<p>
+			Иду трёхдневный спринт по Astro: разбираюсь, чем компонент отличается от страницы,
+			как работает маршрутизация по файлам и зачем нужны Content Collections. Этот сайт —
+			не учебная песочница на выброс, а рабочий проект: он лежит в git и обновляется коммитами.
+		</p>
+		<p>
+			Цель спринта — законченная визитка с главной, страницей «Обо мне», списком проектов,
+			динамическими страницами и блогом, опубликованная по ссылке.
+		</p>
+	</section>
+
+	<section class="block">
+		<h2>Что уже умею</h2>
+		<ul class="stack">
+			{stack.map((item) => (
+				<li>
+					<strong>{item.name}</strong>
+					<span>{item.note}</span>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="block">
+		<h2>Связаться</h2>
+		<p>
+			Код и учебные проекты — на <a href="https://github.com/DzmitryAn">GitHub</a>.
+			<!-- TODO: добавь сюда почту или телеграм, если хочешь, чтобы с тобой связывались с сайта. -->
+		</p>
+	</section>
+</Layout>
+
+<style>
+	.eyebrow {
+		margin: 0 0 0.5rem;
+		color: var(--accent);
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(1.9rem, 5vw, 2.6rem);
+	}
+
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.1rem;
+	}
+
+	.lead {
+		margin: 0 0 2rem;
+		color: var(--muted);
+		font-size: 1.05rem;
+	}
+
+	.facts {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0 0 2.5rem;
+		padding: 1rem 1.15rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+	}
+
+	.facts div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		font-size: 0.92rem;
+	}
+
+	.facts dt {
+		min-width: 5.5rem;
+		color: var(--muted);
+	}
+
+	.facts dd {
+		margin: 0;
+	}
+
+	.block {
+		margin-bottom: 2.25rem;
+	}
+
+	.block p {
+		margin: 0 0 0.75rem;
+	}
+
+	.stack {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.stack li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 0.75rem;
+		padding: 0.6rem 0.9rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		font-size: 0.92rem;
+	}
+
+	.stack span {
+		color: var(--muted);
+	}
+</style>

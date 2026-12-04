@@ -1,0 +1,177 @@
+---
+// Общий каркас всех страниц: <head>, шапка с навигацией, подвал и глобальные стили.
+// Страница передаёт сюда title/description, а своё содержимое кладёт внутрь <slot />.
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = 'Учебный проект на Astro: сайт-визитка со списком проектов и блогом.',
+} = Astro.props;
+
+const links = [
+	{ href: '/', label: 'Главная' },
+	{ href: '/about', label: 'Обо мне' },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="shell header-row">
+				<a class="brand" href="/">astro-sprint</a>
+				<nav class="nav">
+					{links.map((link) => (
+						<a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+							{link.label}
+						</a>
+					))}
+				</nav>
+			</div>
+		</header>
+
+		<main class="shell">
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="shell footer-row">
+				<span>© {year} astro-sprint</span>
+				<a href="https://github.com/DzmitryAn/astro-sprint">исходники на GitHub</a>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #0f1117;
+		--surface: #171a23;
+		--line: #262b38;
+		--text: #e8eaf0;
+		--muted: #9aa3b2;
+		--accent: #ff5d01;
+		--radius: 0.75rem;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		background: var(--bg);
+		color: var(--text);
+		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		line-height: 1.65;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	.shell {
+		width: 100%;
+		max-width: 46rem;
+		margin: 0 auto;
+		padding-inline: 1.25rem;
+	}
+
+	h1,
+	h2,
+	h3 {
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+
+	a {
+		color: var(--accent);
+		text-underline-offset: 0.2em;
+	}
+
+	code {
+		padding: 0.1em 0.35em;
+		background: #22262f;
+		border-radius: 0.3em;
+		font-size: 0.9em;
+	}
+
+	.site-header {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.header-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1rem;
+	}
+
+	.brand {
+		color: var(--text);
+		font-weight: 650;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+	}
+
+	.nav {
+		display: flex;
+		gap: 1.25rem;
+		font-size: 0.95rem;
+	}
+
+	.nav a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.nav a:hover {
+		color: var(--text);
+	}
+
+	.nav a[aria-current='page'] {
+		color: var(--accent);
+	}
+
+	main {
+		flex: 1;
+		padding-block: 3.5rem 4rem;
+	}
+
+	.site-footer {
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.footer-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding-block: 1.25rem;
+	}
+</style>

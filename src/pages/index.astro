@@ -1,75 +1,65 @@
 ---
-// Стартовая страница проекта astro-sprint.
-// Данные объявляем во фронтматтере — это код, который выполняется на сервере при сборке.
+import Layout from '../layouts/Layout.astro';
+
+// Разделы сайта: если у раздела есть href — карточка становится ссылкой.
 const sections = [
-  { title: 'Обо мне', text: 'Короткая страница-визитка: кто я и чем занимаюсь.' },
-  { title: 'Проекты', text: 'Список работ и динамическая страница под каждый проект.' },
-  { title: 'Блог', text: 'Коллекция заметок на Astro Content Collections.' },
+	{
+		title: 'Обо мне',
+		text: 'Короткая страница-визитка: кто я, что умею и чем занимаюсь сейчас.',
+		href: '/about',
+	},
+	{
+		title: 'Проекты',
+		text: 'Список работ и отдельная страница под каждый проект.',
+	},
+	{
+		title: 'Блог',
+		text: 'Заметки на Astro Content Collections.',
+	},
 ];
 
-const startedAt = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+const startedAt = new Date().toLocaleDateString('ru-RU', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+});
 ---
 
-<html lang="ru">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Учебный проект на Astro: сайт-визитка со списком проектов и блогом." />
-		<title>astro-sprint — учебный проект на Astro</title>
-	</head>
-	<body>
-		<main>
-			<p class="eyebrow">спринт · {startedAt}</p>
-			<h1>astro-sprint</h1>
-			<p class="lead">
-				Каркас готов: страница собрана Astro на этапе сборки, статический HTML лежит в <code>dist/</code>.
-				Дальше добавляем layout, страницы и контент.
-			</p>
+<Layout title="astro-sprint — учебный проект на Astro">
+	<p class="eyebrow">спринт · {startedAt}</p>
+	<h1>astro-sprint</h1>
+	<p class="lead">
+		Сайт-визитка, который растёт три дня спринта. Каждая страница собирается на этапе
+		<code>npm run build</code>, в браузер уходит готовый HTML.
+	</p>
 
-			<ul class="cards">
-				{sections.map((s) => (
-					<li>
-						<h2>{s.title}</h2>
-						<p>{s.text}</p>
-					</li>
-				))}
-			</ul>
+	<ul class="cards">
+		{sections.map((section) => (
+			<li>
+				{section.href ? (
+					<a class="card" href={section.href}>
+						<h2>{section.title}</h2>
+						<p>{section.text}</p>
+					</a>
+				) : (
+					<div class="card is-soon">
+						<h2>
+							{section.title} <span class="tag">скоро</span>
+						</h2>
+						<p>{section.text}</p>
+					</div>
+				)}
+			</li>
+		))}
+	</ul>
 
-			<p class="foot">
-				Версия Astro: <code>{Astro.generator.replace('Astro v', '')}</code> ·
-				Документация: <a href="https://docs.astro.build">docs.astro.build</a>
-			</p>
-		</main>
-	</body>
-</html>
+	<p class="foot">
+		Версия Astro: <code>{Astro.generator.replace('Astro v', '')}</code> ·
+		Документация: <a href="https://docs.astro.build">docs.astro.build</a>
+	</p>
+</Layout>
 
 <style>
-	:root {
-		--bg: #0f1117;
-		--card: #171a23;
-		--line: #262b38;
-		--text: #e8eaf0;
-		--muted: #9aa3b2;
-		--accent: #ff5d01;
-	}
-
-	body {
-		margin: 0;
-		background: var(--bg);
-		color: var(--text);
-		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-		line-height: 1.6;
-	}
-
-	main {
-		max-width: 46rem;
-		margin: 0 auto;
-		padding: 4rem 1.25rem 3rem;
-	}
-
 	.eyebrow {
 		margin: 0 0 0.5rem;
 		color: var(--accent);
@@ -81,8 +71,6 @@ const startedAt = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month
 	h1 {
 		margin: 0 0 1rem;
 		font-size: clamp(2.2rem, 6vw, 3.2rem);
-		line-height: 1.1;
-		letter-spacing: -0.02em;
 	}
 
 	.lead {
@@ -99,33 +87,47 @@ const startedAt = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month
 		list-style: none;
 	}
 
-	.cards li {
+	.card {
+		display: block;
 		padding: 1rem 1.15rem;
-		background: var(--card);
+		background: var(--surface);
 		border: 1px solid var(--line);
-		border-radius: 0.75rem;
+		border-radius: var(--radius);
+		color: inherit;
+		text-decoration: none;
 	}
 
-	.cards h2 {
+	a.card:hover {
+		border-color: var(--accent);
+	}
+
+	.card h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
 		margin: 0 0 0.25rem;
 		font-size: 1rem;
 	}
 
-	.cards p {
+	.card p {
 		margin: 0;
 		color: var(--muted);
 		font-size: 0.92rem;
 	}
 
-	code {
-		padding: 0.1em 0.35em;
-		background: #22262f;
-		border-radius: 0.3em;
-		font-size: 0.9em;
+	.is-soon {
+		opacity: 0.7;
 	}
 
-	a {
-		color: var(--accent);
+	.tag {
+		padding: 0.05em 0.45em;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		color: var(--muted);
+		font-size: 0.7rem;
+		font-weight: 400;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
 	}
 
 	.foot {
