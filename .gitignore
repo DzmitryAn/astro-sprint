@@ -1,0 +1,34 @@
+# зависимости
+node_modules/
+
+# сборка
+dist/
+.output/
+
+# кеш Astro / Vite
+.astro/
+.vite/
+
+# переменные окружения
+.env
+.env.*
+!.env.example
+
+# логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# macOS
+.DS_Store
+
+# редакторы
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# деплой
+.vercel/
+.netlify/
