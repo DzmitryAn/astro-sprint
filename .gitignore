@@ -1,11 +1,11 @@
 # зависимости
 node_modules/
 
-# сборка
+# результат сборки
 dist/
 .output/
 
-# кеш Astro / Vite
+# сгенерированные типы и кеш
 .astro/
 .vite/
 
@@ -26,6 +26,7 @@ pnpm-debug.log*
 # редакторы
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
 .idea/
 *.swp
 
