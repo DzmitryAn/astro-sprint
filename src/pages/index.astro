@@ -1,0 +1,138 @@
+---
+// Стартовая страница проекта astro-sprint.
+// Данные объявляем во фронтматтере — это код, который выполняется на сервере при сборке.
+const sections = [
+  { title: 'Обо мне', text: 'Короткая страница-визитка: кто я и чем занимаюсь.' },
+  { title: 'Проекты', text: 'Список работ и динамическая страница под каждый проект.' },
+  { title: 'Блог', text: 'Коллекция заметок на Astro Content Collections.' },
+];
+
+const startedAt = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Учебный проект на Astro: сайт-визитка со списком проектов и блогом." />
+		<title>astro-sprint — учебный проект на Astro</title>
+	</head>
+	<body>
+		<main>
+			<p class="eyebrow">спринт · {startedAt}</p>
+			<h1>astro-sprint</h1>
+			<p class="lead">
+				Каркас готов: страница собрана Astro на этапе сборки, статический HTML лежит в <code>dist/</code>.
+				Дальше добавляем layout, страницы и контент.
+			</p>
+
+			<ul class="cards">
+				{sections.map((s) => (
+					<li>
+						<h2>{s.title}</h2>
+						<p>{s.text}</p>
+					</li>
+				))}
+			</ul>
+
+			<p class="foot">
+				Версия Astro: <code>{Astro.generator.replace('Astro v', '')}</code> ·
+				Документация: <a href="https://docs.astro.build">docs.astro.build</a>
+			</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	:root {
+		--bg: #0f1117;
+		--card: #171a23;
+		--line: #262b38;
+		--text: #e8eaf0;
+		--muted: #9aa3b2;
+		--accent: #ff5d01;
+	}
+
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--text);
+		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		line-height: 1.6;
+	}
+
+	main {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: 4rem 1.25rem 3rem;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.5rem;
+		color: var(--accent);
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(2.2rem, 6vw, 3.2rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+	}
+
+	.lead {
+		margin: 0 0 2.5rem;
+		color: var(--muted);
+		font-size: 1.05rem;
+	}
+
+	.cards {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0 0 2.5rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cards li {
+		padding: 1rem 1.15rem;
+		background: var(--card);
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+	}
+
+	.cards h2 {
+		margin: 0 0 0.25rem;
+		font-size: 1rem;
+	}
+
+	.cards p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.92rem;
+	}
+
+	code {
+		padding: 0.1em 0.35em;
+		background: #22262f;
+		border-radius: 0.3em;
+		font-size: 0.9em;
+	}
+
+	a {
+		color: var(--accent);
+	}
+
+	.foot {
+		margin: 0;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+</style>
